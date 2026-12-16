@@ -1,0 +1,21 @@
+@startuml
+actor Покупатель as B
+participant "Приложение" as App
+participant "Сервис сделок" as Deals
+participant "База данных" as DB
+participant "Уведомления" as Notify
+
+B -> App : нажать «Купить»
+App -> Deals : создать сделку(adId, buyerId)
+Deals -> DB : проверить статус(adId)
+DB --> Deals : статус
+alt товар свободен
+  Deals -> DB : сохранить сделку
+  Deals --> App : сделка создана
+  Deals -> Notify : сообщить продавцу
+  App --> B : покупка оформлена
+else уже продан
+  Deals --> App : ошибка 409
+  App --> B : «Товар уже продан»
+end
+@enduml
