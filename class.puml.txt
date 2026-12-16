@@ -1,0 +1,37 @@
+@startuml
+abstract class Polzovatel {
+  + name : str
+  + phone : str
+  + login()
+}
+class Prodavec {
+  + publishAd(title, price) : Objyavlenie
+}
+class Pokupatel {
+  + buy(ad) : Sdelka
+}
+class Moderator {
+  + ban(user)
+  + reviewZhaloba(zhaloba)
+}
+class Objyavlenie {
+  + title : str
+  + price : int
+  + status : str
+}
+class Sdelka {
+  + price : int
+  + date : datetime
+}
+class Photo {
+  + url : str
+}
+
+Polzovatel <|-- Prodavec
+Polzovatel <|-- Pokupatel
+Polzovatel <|-- Moderator
+Prodavec "1" --> "0..*" Objyavlenie : публикует
+Pokupatel "1" --> "0..*" Sdelka : совершает
+Objyavlenie "1" --> "0..1" Sdelka : продано в
+Objyavlenie "1" *-- "0..10" Photo : содержит
+@enduml
