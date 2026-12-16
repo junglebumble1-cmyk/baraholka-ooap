@@ -1,0 +1,56 @@
+classDiagram
+    class User {
+      <<abstract>>
+      +int user_id
+      +str email
+      +login() bool
+    }
+    class Creator {
+      +str channel_id
+      +float balance
+      +list videos
+      +upload_video(title) Video
+      +request_withdrawal(amount) WithdrawalRequest
+    }
+    class Patron {
+      +int tier_id
+      +subscribe(creator) bool
+    }
+    class Moderator {
+      +approve_withdrawal(req) bool
+    }
+    class RetentionTracker {
+      +list drop_points
+      +record_second(sec) void
+    }
+    class Video {
+      +str title
+      +RetentionTracker tracker
+      +stream() void
+    }
+    class AdProposal {
+      +str task_text
+      +float budget
+      +PromoCode promo
+      +apply_promo(code) void
+    }
+    class PromoCode {
+      +str code
+      +int discount_percent
+    }
+    class WithdrawalRequest {
+      +Creator creator
+      +float amount
+      +str status
+    }
+
+    User <|-- Creator
+    User <|-- Patron
+    User <|-- Moderator
+    Creator "1" --> "0..*" Video : публикует
+    Video "1" *-- "1" RetentionTracker : композиция
+    AdProposal "0..1" o-- "1" PromoCode : агрегация
+    Creator ..> Video : создаёт
+    Creator ..> WithdrawalRequest : создаёт
+    WithdrawalRequest --> Creator : владелец
+    Moderator ..> WithdrawalRequest : проверяет
